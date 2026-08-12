@@ -115,6 +115,8 @@ def arg_parser(items, arg_base):
         "-med",
         "-ut",
         "-bt",
+        "-ad",
+        "-tb",
     }
 
     while i < total:
@@ -140,6 +142,8 @@ def arg_parser(items, arg_base):
                     "-med",
                     "-ut",
                     "-bt",
+                    "-ad",
+                    "-tb",
                 ]
             ):
                 arg_base[part] = True
