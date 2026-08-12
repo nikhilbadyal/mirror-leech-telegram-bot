@@ -169,7 +169,12 @@ async def clean_download(opath):
 async def clean_all():
     await TorrentManager.remove_all()
     LOGGER.info("Cleaning Download Directory")
-    await (await create_subprocess_exec("rm", "-rf", DOWNLOAD_DIR)).wait()
+    # Empty directory contents instead of deleting DOWNLOAD_DIR itself to avoid 'Device or resource busy' errors on Docker volume mounts
+    await (
+        await create_subprocess_exec(
+            "sh", "-c", f"rm -rf {DOWNLOAD_DIR.rstrip('/')}/* {DOWNLOAD_DIR.rstrip('/')}/.[!.]*"
+        )
+    ).wait()
     await aiomakedirs(DOWNLOAD_DIR, exist_ok=True)
 
 

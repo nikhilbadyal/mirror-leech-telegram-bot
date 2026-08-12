@@ -1,1 +1,20 @@
-mltbenv/*
+# Ignore Git repository metadata to reduce build context size and avoid unnecessary cache invalidation on git commits
+.git
+.gitignore
+
+# Ignore Python virtual environments and bytecode caches to prevent copying host binaries or stale files
+mltbenv
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+
+# Ignore local IDE and editor settings
+.idea
+.vscode
+
+# Ignore Docker build definitions from being copied into the container context
+Dockerfile
+.dockerignore

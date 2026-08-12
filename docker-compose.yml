@@ -1,7 +1,17 @@
 services:
   app:
+    # Build container image from local Dockerfile
     build: .
+    # Default entrypoint startup command
     command: bash start.sh
+    # Explicit container name for easy docker CLI operations
     container_name: mirror-leech-telegram-bot
+    # Restart policy on unexpected exit
     restart: on-failure
+    # Use host networking for optimal network performance
     network_mode: "host"
+    # Bind mount persistent storage directory into container.
+    # Note: Avoid single-file mounts (like rclone.conf) because applications updating files atomically via rename() trigger Linux 'Device or resource busy' errors on file mount points.
+    volumes:
+      # Bind mount downloads directory for persistent storage
+      - ./downloads:/usr/src/app/downloads
